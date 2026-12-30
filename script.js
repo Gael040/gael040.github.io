@@ -16,7 +16,7 @@ const translations = {
     aboutBody: 'I enjoy connecting rigorous analysis with problems that matter to people and organizations. My experience spans manufacturing, insurance and consumer products, working with teams in Mexico and Germany.',
     aboutExchange: 'As a DAAD KOSPIE scholar, I studied at Technische Universität Ilmenau. Working across languages and cultures has shaped how I learn, collaborate and communicate technical ideas.',
     grade: 'Academic average · Tec de Monterrey', spoken: 'Spanish native · English C1 · German C1',
-    experienceLabel: '03 / EXPERIENCE', experienceTitle: 'Learning by building.', fullCV: 'Full CV (PDF · German)',
+    experienceLabel: '03 / EXPERIENCE', experienceTitle: 'Learning by building.', fullCV: 'CV (PDF · English)',
     contactLabel: "04 / LET'S CONNECT", contactTitle: 'Good work starts with<br><em>a conversation.</em>',
     contactBody: "Have a role, a project or an interesting data challenge? I'd love to hear about it.", sayHello: 'Say hello',
     meta: 'Gael Ordaz — Data Science, Mathematics & Applied AI. Explore my projects, experience and CV.',
@@ -43,7 +43,7 @@ const translations = {
     aboutBody: 'Me gusta conectar el análisis riguroso con problemas que importan a las personas y las organizaciones. Mi experiencia abarca manufactura, seguros y productos de consumo, colaborando con equipos en México y Alemania.',
     aboutExchange: 'Como becario DAAD KOSPIE, estudié en la Technische Universität Ilmenau. Trabajar entre idiomas y culturas ha marcado mi forma de aprender, colaborar y comunicar ideas técnicas.',
     grade: 'Promedio académico · Tec de Monterrey', spoken: 'Español nativo · Inglés C1 · Alemán C1',
-    experienceLabel: '03 / EXPERIENCIA', experienceTitle: 'Aprender construyendo.', fullCV: 'CV completo (PDF · alemán)',
+    experienceLabel: '03 / EXPERIENCIA', experienceTitle: 'Aprender construyendo.', fullCV: 'CV (PDF · español)',
     contactLabel: '04 / CONECTEMOS', contactTitle: 'Un buen proyecto empieza<br><em>con una conversación.</em>',
     contactBody: '¿Tienes una oportunidad, un proyecto o un reto interesante con datos? Me encantaría conocerlo.', sayHello: 'Escríbeme',
     meta: 'Gael Ordaz — Ciencia de Datos, Matemáticas e IA aplicada. Conoce mis proyectos, experiencia y CV.',
@@ -86,6 +86,12 @@ const translations = {
 
 for (const language of Object.keys(translations)) Object.assign(translations[language], window.forestCopy[language]);
 
+const cvFiles = {
+  en: 'Gael-Ordaz-CV-EN.pdf',
+  es: 'Gael-Ordaz-CV-ES.pdf',
+  de: 'Gael-Ordaz-CV-DE.pdf'
+};
+
 function setLanguage(language) {
   const selected = Object.hasOwn(translations, language) ? language : 'en';
   const text = translations[selected];
@@ -104,6 +110,11 @@ function setLanguage(language) {
   const selector = document.getElementById('language');
   selector.value = selected;
   selector.setAttribute('aria-label', text.language);
+  document.querySelectorAll('[data-cv-download]').forEach(link => {
+    link.href = `assets/${cvFiles[selected]}`;
+    link.download = cvFiles[selected];
+    link.hreflang = selected;
+  });
   const list = document.getElementById('experience-list');
   list.replaceChildren();
   text.experiences.forEach(([date, title, company, description]) => {

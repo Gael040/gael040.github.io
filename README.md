@@ -45,7 +45,11 @@ No subas la carpeta superior que contiene tus documentos de solicitudes de emple
 - `navigation.js`: colisiones compartidas y búsqueda de rutas entre obstáculos.
 - `forest-copy.js`: textos del bosque en los tres idiomas.
 - `script.js`: traducciones del contenido y experiencia profesional. Modifica las tres traducciones para mantenerlas sincronizadas.
-- `assets/Gael-Ordaz-CV.pdf`: copia de `CV_GAEL_ORDAZ.pdf`, en alemán. El selector cambia el idioma de la web; el PDF está identificado como alemán.
+- `assets/Gael-Ordaz-CV-EN.pdf`: CV en inglés, proporcionado como `CV_Gael_Ordaz_Eng-1.pdf`.
+- `assets/Gael-Ordaz-CV-ES.pdf`: CV en español, proporcionado como `Cv_español-1.pdf`.
+- `assets/Gael-Ordaz-CV-DE.pdf`: CV en alemán, proporcionado como `cv_aleman.pdf`.
+
+Todos los enlaces de descarga tienen el atributo `data-cv-download`. `setLanguage` actualiza su destino, idioma y nombre de descarga antes de actualizar las ventanas del mapa. El PDF siempre corresponde al idioma seleccionado, incluido al restaurar una selección guardada. Sin JavaScript se descarga el CV en inglés, que es el idioma predeterminado. Para reemplazar un CV, conserva el nombre de su archivo en `assets`.
 
 Los contenidos profesionales proceden de los CV locales `CV_GAEL_ORDAZ.pdf` y `cv_statworkx_2.pdf`. Los enlaces y descripciones generales de repositorios se verificaron con la API pública de GitHub. No se atribuyen métricas de rendimiento ni resultados no documentados. Se omite el año del Datathon en la web porque el CV y el README del proyecto indican años distintos.
 
