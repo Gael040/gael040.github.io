@@ -11,7 +11,9 @@ Portafolio estático para GitHub Pages con un bosque original en pixel art. Ingl
 
 Selecciona un letrero para que el personaje camine hasta el lugar y lo abra. También puedes enfocar el mapa y caminar con las flechas o WASD; pulsa Enter cerca de un destino para entrar. Cierra las ventanas con Escape o con el botón de volver. En celular, toca los letreros.
 
-La navegación superior abre directamente cada sección. «Just the essentials» muestra la vista completa debajo del mapa. Los cuatro lugares son accesibles con Tab. Se respeta la preferencia de movimiento reducido y el contenido básico sigue disponible sin JavaScript.
+La navegación superior abre directamente cada sección. «View full portfolio» muestra la vista completa debajo del mapa. Los cuatro lugares son accesibles con Tab. Se respeta la preferencia de movimiento reducido: las secciones se abren sin animar ni teletransportar el personaje. El contenido básico sigue disponible sin JavaScript.
+
+El movimiento manual y las rutas automáticas comparten un mapa de colisiones que incluye el tamaño completo del personaje. Los árboles, edificios, estanque, tren y objetos sólidos bloquean el paso; el césped, los caminos y las vías son transitables. Las rutas se calculan evitando obstáculos y el desplazamiento se comprueba de forma continua para impedir cruces en diagonal o saltos entre fotogramas. Enter abre un lugar únicamente desde una posición cercana con acceso despejado.
 
 ## Vista previa
 
@@ -40,6 +42,7 @@ No subas la carpeta superior que contiene tus documentos de solicitudes de emple
 - `styles.css`: estilos base del contenido.
 - `forest.css`: diseño del bosque, ventanas y adaptación a celular.
 - `forest.js`: dibujo original en Canvas, personaje, movimiento y exploración.
+- `navigation.js`: colisiones compartidas y búsqueda de rutas entre obstáculos.
 - `forest-copy.js`: textos del bosque en los tres idiomas.
 - `script.js`: traducciones del contenido y experiencia profesional. Modifica las tres traducciones para mantenerlas sincronizadas.
 - `assets/Gael-Ordaz-CV.pdf`: copia de `CV_GAEL_ORDAZ.pdf`, en alemán. El selector cambia el idioma de la web; el PDF está identificado como alemán.
